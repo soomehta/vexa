@@ -25,7 +25,7 @@ python-multipart>=0.0.6
 # Data Validation & Serialization
 # -----------------------------------------------------------------------------
 # Note: Vexa codebase uses pydantic v1 syntax, keep v1 for compatibility
-pydantic>=1.10.0,<2.0.0
+pydantic>=2.0.0
 email-validator>=2.0.0
 pyyaml>=6.0
 

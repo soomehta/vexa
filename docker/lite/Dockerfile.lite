@@ -116,6 +116,10 @@ RUN sed -i '/openai-whisper/d' /tmp/requirements-whisperlive.txt || true \
 # Clean up requirements files
 RUN rm -f /tmp/requirements-*.txt
 
+# Force pydantic v2 — shared_models uses field_serializer/field_validator (v2 features)
+# This must come AFTER all pip installs to prevent WhisperLive deps from downgrading
+RUN pip3 install --no-cache-dir --force-reinstall "pydantic>=2.5.0" "pydantic-settings>=2.0.0"
+
 # Copy shared library
 COPY libs/shared-models /app/shared-models
 
